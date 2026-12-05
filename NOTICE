@@ -1,0 +1,10 @@
+This project contains material from Google DeepMind's Formal Conjectures project,
+https://github.com/google-deepmind/formal-conjectures, licensed under the Apache License,
+Version 2.0:
+
+  The definitions in OQP37/Defs.lean and Challenge.lean, and the four statements in
+  Challenge.lean, are copied character for character from
+  FormalConjectures/OpenQuantumProblems/37.lean as proposed in pull request #8562 by
+  yooeonwoo, at commit 8c59fe3a811445023292c980a4fd25bbcf628d89 of
+  https://github.com/yooeonwoo/formal-conjectures (the `category` attributes removed).
+  Copyright 2026 The Formal Conjectures Authors.

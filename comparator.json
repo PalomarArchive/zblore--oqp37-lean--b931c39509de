@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem37.diamondNorm_stabilization",
+    "OpenQuantumProblem37.stronger_submultiplicativity_diamond_norm.variants.inv_sqrt_two",
+    "OpenQuantumProblem37.stronger_submultiplicativity_diamond_norm.variants.hermitian_preserving",
+    "OpenQuantumProblem37.stronger_submultiplicativity_diamond_norm"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
