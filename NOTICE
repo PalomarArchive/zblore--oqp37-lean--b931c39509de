@@ -10,5 +10,7 @@ Version 2.0:
   Copyright 2026 The Formal Conjectures Authors.
 
   OQP37/FCApi.lean, and all of audit/Control.lean except
-  `hermitian_preserving_hypotheses`, are lemmas and tests from the same file, with their
-  proofs, ported unchanged apart from the removed `category` attributes.
+  `hermitian_preserving_hypotheses`, are declarations from the same file (definitions,
+  lemmas and tests). The declarations and their proofs and bodies are copied verbatim, with
+  the FC classification attributes (`category`, `AMS`) removed and imports, namespaces and
+  file documentation adapted.
