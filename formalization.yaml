@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: "v0.4"
 
 project:
@@ -30,7 +30,7 @@ repository:
   role: "substantive-development"
 
 classification:
-  arxiv: ["quant-ph", "math.FA"]
+  arxiv: ["quant-ph", "math.OA"]
   msc2020: ["81P47", "47A30", "46L07"]
 
 sources:
@@ -87,6 +87,11 @@ related_formalizations:
       own trace norm (QIT/States/TraceNorm/Variational.lean) and has a diamond-type distance for
       channels. Not used here; the trace-norm facts are proved for the Formal Conjectures
       definition.
+  - id: "https://github.com/Timeroot/Lean-QuantumInfo/blob/56e83a9288a3c616285038748e273b3c0e1a36bf/QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean"
+    relationship: "independent"
+    note: >-
+      Lean-QuantumInfo states the trace-norm triangle inequality, but rests it on a sorry
+      (traceNorm_eq_max_tr_U), checked 5 December 2026. Not used here.
 
 status:
   scope: >-
@@ -120,19 +125,33 @@ fidelity:
     1, ancilla of dimension d) rather than Cha and Lee's supremum over density matrices on any
     ancilla; for Hermiticity-preserving maps the two agree, and the proof establishes the
     direction it needs. Superoperators are complex-linear maps on Matrix (Fin d) (Fin d) C, and
-    Phi (x) id_m acts on matrices indexed by Fin d x Fin m.
+    Phi (x) id_m acts on matrices indexed by Fin d x Fin m. The Formal Conjectures file is
+    built with Lean v4.33.1 and Mathlib 0df444a; here the same text is elaborated with Lean
+    v4.35.0-rc3 and Mathlib 5e0c4e5, and the lemmas ported from it compile unchanged.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Zayn Blore"
+    - "Claude Fable 5.2 (AI-model review commissioned by the author, 5 December 2026)"
+    - "GPT-6 Astra (AI-model review commissioned by the author, 5 December 2026)"
   notes: >-
     The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
     are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that all four
     theorems use only propext, Classical.choice and Quot.sound. audit/Control.lean checks the
     definitions directly, without the theorems. The definitions block of Challenge.lean is
     byte-identical to OQP37/Defs.lean and to the Formal Conjectures text, and the four
-    statements in Solution.lean are the Challenge's text.
+    statements in Solution.lean are the Challenge's text. On 5 December 2026 two AI models,
+    Claude Fable 5.2 and GPT-6 Astra, reviewed commit 47ae256 independently, with the arXiv
+    source of Cha and Lee and the Formal Conjectures file. Each rebuilt the project, ran both
+    audits, printed the four statements fully elaborated (pp.all) from Challenge and from
+    Solution and found them identical, checked the definitions and statements against the
+    Formal Conjectures file and the paper, and validated this file against the v0.4 schema.
+    Neither found a blocker. Their findings were all in the prose and were fixed: the
+    description of which statements the Formal Conjectures file leaves as sorry, the
+    attribution of the ported Formal Conjectures lemmas and tests (NOTICE and file headers),
+    the toolchain difference from the Formal Conjectures file, the dimension condition on
+    the control diamondNorm_id, and smaller wording points. The reviews are not published.
 
 alignment:
   namespace: "OpenQuantumProblem37"

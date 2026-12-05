@@ -14,7 +14,7 @@ This repository proves their theorem in Lean 4 with Mathlib, stated with the def
 
 ## The statements
 
-The definitions and the four statements are those of Formal Conjectures' `FormalConjectures/OpenQuantumProblems/37.lean`, as proposed in [pull request #8562](https://github.com/google-deepmind/formal-conjectures/pull/8562) by yooeonwoo, at commit [`8c59fe3a`](https://github.com/yooeonwoo/formal-conjectures/blob/8c59fe3a811445023292c980a4fd25bbcf628d89/FormalConjectures/OpenQuantumProblems/37.lean). They are copied character for character under its Apache-2.0 licence (see `NOTICE`), with the `category` attributes removed. In that file all four are left as `sorry`.
+The definitions and the four statements are those of Formal Conjectures' `FormalConjectures/OpenQuantumProblems/37.lean`, as proposed in [pull request #8562](https://github.com/google-deepmind/formal-conjectures/pull/8562) by yooeonwoo, at commit [`8c59fe3a`](https://github.com/yooeonwoo/formal-conjectures/blob/8c59fe3a811445023292c980a4fd25bbcf628d89/FormalConjectures/OpenQuantumProblems/37.lean). They are copied character for character under its Apache-2.0 licence (see `NOTICE`), with the `category` attributes removed. In that file `diamondNorm_stabilization`, `inv_sqrt_two` and `hermitian_preserving` are left as `sorry`, and `stronger_submultiplicativity_diamond_norm` is derived from `inv_sqrt_two`, so none of the four has a proof there. The Formal Conjectures file is built with Lean `v4.33.1` and its own Mathlib (`0df444a`); here the same text is elaborated with Lean `v4.35.0-rc3` and Mathlib `5e0c4e5`, and the lemmas ported from it (below) compile unchanged.
 
 - `traceNorm X` is `Re tr √(X† X)`, with Mathlib's `CFC.sqrt`.
 - A `Superoperator d` is a complex-linear map on `d × d` complex matrices, and `tensorId Φ m` is `Φ ⊗ id_m` on matrices indexed by `Fin d × Fin m`.
@@ -47,7 +47,7 @@ All four are in the namespace `OpenQuantumProblem37`.
 - `stronger_submultiplicativity_diamond_norm` is the problem as posed, answered yes.
 - `diamondNorm_stabilization` is the textbook fact that an ancilla of any dimension `m` gives at most the diamond norm (Watrous, *The Theory of Quantum Information*, Theorem 3.46, as cited in the Formal Conjectures file). The proof here needs the same machinery, so it is included.
 
-Not covered: the optimal constant, which is open (`2/π ≤ α* ≤ 1/√2`), the lower bound `2/π`, the exact qubit constant `1/2`, and Cha and Lee's results on negativity and logarithmic negativity.
+Not covered: the optimal constant, which is open (`2/π ≤ α* ≤ 1/√2`), the lower bound `2/π`, the exact qubit constant `1/2`, the strictness of the bound in each fixed dimension, and Cha and Lee's applications to capacity bounds, negativity and logarithmic negativity.
 
 ## The proof
 
@@ -71,13 +71,13 @@ The steps are their Lemmas 2, 3 and 1. The first step uses the dimension `d²` o
 ## Checks
 
 - **Axioms.** `audit/Axioms.lean` uses `#guard_msgs` to require that the four theorems use only `propext`, `Classical.choice` and `Quot.sound`.
-- **Controls.** `audit/Control.lean` checks the definitions without using the four theorems. It ports Formal Conjectures' own tests: `tensorId` acts as `Φ ⊗ id` on `A ⊗ B`; the identity and unitary conjugations are quantum channels; `‖id‖⋄ = 1`; and every admissible constant is positive, so the problem's inequality is not vacuous. It adds that the hypotheses of `hermitian_preserving` hold for a nonzero map, `id - (ρ ↦ ZρZ)` on a qubit.
+- **Controls.** `audit/Control.lean` checks the definitions without using the four theorems. It ports Formal Conjectures' own tests: `tensorId` acts as `Φ ⊗ id` on `A ⊗ B`; the identity and unitary conjugations are quantum channels; `‖id‖⋄ = 1` in every positive dimension; and every admissible constant is positive, so the problem's inequality is not vacuous. It adds that the hypotheses of `hermitian_preserving` hold for a nonzero map, `id - (ρ ↦ ZρZ)` on a qubit.
 - **CI** rebuilds the library and `Solution` with warnings as errors, runs both audits, checks `formalization.yaml`, and runs `lake comparator`, sandboxed on Linux, against `Challenge.lean`.
 
 ## Related work
 
 - **The mathematics** is Cha and Lee's, with the standard facts about the diamond norm in Watrous's book.
-- **Formal Conjectures pull request #8562** (yooeonwoo, opened 28 November 2026, approved by one reviewer, not merged when this was written) states the problem, proves 52 lemmas about the definitions, and leaves the four statements above as `sorry`. If it is merged with different definitions, this repository will need a new version to match.
+- **Formal Conjectures pull request #8562** (yooeonwoo, opened 28 November 2026, approved by one reviewer, not merged when this was written) states the problem, proves 52 lemmas about the definitions, and leaves three of the four statements above as `sorry`, deriving the fourth from one of them. If it is merged with different definitions, this repository will need a new version to match.
 - **Other Lean work on trace norms.** [Lean-QIT](https://github.com/QuAIR/Lean-QIT) (Apache-2.0) proves the variational formula and triangle inequality for its own trace norm, and has a diamond-type distance for channels. [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)'s `QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean` states the triangle inequality but rests it on a `sorry` (`traceNorm_eq_max_tr_U`, checked 5 December 2026). This repository uses neither; its trace-norm file is written for the Formal Conjectures definition.
 - **No earlier formal proof of the theorem** that I could find: the Palomar registry (searches for "submultiplicativity", "transposition" and "diamond", 5 December 2026) and the public repositories of the author of pull request #8562.
 
@@ -103,7 +103,7 @@ ruby scripts/validate-formalization.rb
 
 ## How it was made
 
-I drafted the Lean with Claude Code. AI models reviewed it; see `formalization.yaml`.
+I drafted the Lean with Claude Code. Two AI models, Claude Fable 5.2 and GPT-6 Astra, reviewed it independently; see `formalization.yaml`.
 
 ## Licence
 

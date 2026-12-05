@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Zayn Blore. All rights reserved.
+Contains material copyright 2026 The Formal Conjectures Authors (see NOTICE).
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zayn Blore
+Authors: Zayn Blore; the Formal Conjectures material by The Formal Conjectures Authors
 -/
 module
 
@@ -10,9 +11,10 @@ public import OQP37
 /-!
 # Controls
 
-Direct checks of the definitions, not using the four theorems. The first eight are Formal
-Conjectures' own tests from `FormalConjectures/OpenQuantumProblems/37.lean` (pull request #8562,
-commit `8c59fe3a`, Apache-2.0; see `NOTICE`), with the `category` attributes removed.
+Direct checks of the definitions, not using the four theorems. All but the last are Formal
+Conjectures' own tests, with the API lemmas and the definition `conjMap` they need, from
+`FormalConjectures/OpenQuantumProblems/37.lean` (pull request #8562, commit `8c59fe3a`,
+Apache-2.0; see `NOTICE`), with the `category` attributes removed.
 
 * `tensorId_id`, `tensorId_kronecker`: `tensorId Φ m` is `Φ ⊗ id_m`; on `A ⊗ B` it gives
   `Φ A ⊗ B`.

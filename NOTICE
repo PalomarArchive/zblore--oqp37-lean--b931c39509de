@@ -8,3 +8,7 @@ Version 2.0:
   yooeonwoo, at commit 8c59fe3a811445023292c980a4fd25bbcf628d89 of
   https://github.com/yooeonwoo/formal-conjectures (the `category` attributes removed).
   Copyright 2026 The Formal Conjectures Authors.
+
+  OQP37/FCApi.lean, and all of audit/Control.lean except
+  `hermitian_preserving_hypotheses`, are lemmas and tests from the same file, with their
+  proofs, ported unchanged apart from the removed `category` attributes.

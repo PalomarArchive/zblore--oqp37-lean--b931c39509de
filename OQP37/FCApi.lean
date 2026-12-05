@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026 Zayn Blore. All rights reserved.
+Copyright 2026 The Formal Conjectures Authors.
+Ported by Zayn Blore, 2026 (see NOTICE).
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zayn Blore
+Authors: The Formal Conjectures Authors; ported by Zayn Blore
 -/
 module
 
